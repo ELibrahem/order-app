@@ -3,7 +3,7 @@
 ## Evidence
 
 - Public repository: https://github.com/ELibrahem/order-app
-- Last green run: https://github.com/ELibrahem/order-app/actions/runs/50319439800
+- Last green run: https://github.com/ELibrahem/order-app/actions/runs/50323599564
 - Red run from the deliberate endpoint break: https://github.com/ELibrahem/order-app/actions/runs/50318236924
 - Merged pull request: https://github.com/ELibrahem/order-app/pull/1
 
@@ -31,7 +31,8 @@ The API level gave feedback fastest, and the UI level was slowest. In every gree
 | First push (`50317801115`) | 30 s | 33 s |
 | Pull request checks (`50319068409`) | 23 s | 49 s |
 | Revert (`50318424786`) | 15 s | 48 s |
-| Last green run (`50319439800`) | 21 s | 52 s |
+| Green run after the merge (`50319439800`) | 21 s | 52 s |
+| Latest green run (`50323599564`) | 13 s | 1 min 11 s |
 | Red run (`50318236924`) | failed at 32 s | skipped |
 
 These are GitHub's job times. They include checkout, Java and Node setup, the Maven build, and the npm install, not only the test steps.
@@ -40,7 +41,7 @@ These are GitHub's job times. They include checkout, Java and Node setup, the Ma
 
 The UI tests run last because they are the slowest. The UI job also installs Chromium and drives a browser through the whole stack, while the API tests only send HTTP requests. With `needs: api-tests`, the API job acts as a cheaper first check: when it fails, the UI job never starts, as the red run shows.
 
-If I reversed the order, the UI job would run first and take about 50 seconds before the API tests started. A broken API would be reported later, and the pipeline would spend that UI time before reaching the failure. On a green run, the total time would be about the same, because the jobs run one after another either way. The difference only shows on a failed run.
+If I reversed the order, the UI job would run first and take between 48 and 71 seconds in my runs before the API tests started. A broken API would be reported later, and the pipeline would spend that UI time before reaching the failure. On a green run, the total time would be about the same, because the jobs run one after another either way. The difference only shows on a failed run.
 
 ### 4. What did you have to change in the tests so they could run on the pipeline and not only on your machine?
 
