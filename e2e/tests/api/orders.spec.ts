@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const customerId = 'STUDENT_ID';
+const customerId = '202310671';
 
 test.describe('POST /api/orders', () => {
   test('valid request returns 201 with id, status and total', async ({ request }) => {
